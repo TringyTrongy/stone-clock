@@ -1,0 +1,1 @@
+{ "name": "stone-clock", "version": "1.0.0", "type": "module", "license": "MIT", "scripts": { "start": "node serve.js", "test": "node --test" } }

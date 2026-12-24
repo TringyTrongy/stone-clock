@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone clock: what time is it in Jaipur, by the sun?</title>
+<meta name="description" content="The great sundial of Jaipur, telling the time right now next to an Indian phone. They disagree. Both are right.">
+<meta name="theme-color" content="#12407a">
+<meta property="og:title" content="Stone clock: what time is it in Jaipur, by the sun?">
+<meta property="og:description" content="The great sundial of Jaipur, telling the time next to an Indian phone. They disagree. Both are right.">
+<meta property="og:image" content="https://tringytrongy.github.io/stone-clock/media/card.png">
+<meta property="og:url" content="https://tringytrongy.github.io/stone-clock/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rhodium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div class="view" id="view">
+      <canvas id="yard" tabindex="0" role="img" aria-label="The Samrat Yantra in Jaipur: a tall stone ramp with stairs, and a curved marble scale on each side. The ramp's shadow falls on one of the scales. Left and right arrow keys walk around it."></canvas>
+      <div id="hours" aria-hidden="true"></div>
+      <div class="say">
+        <h1>Stone clock</h1>
+        <div class="two"><p><span>The stone says</span><b id="stone"></b></p><p><span>Indian phones say</span><b id="phone"></b></p></div>
+        <p id="lead"></p>
+      </div>
+    </div>
+    <div class="desk">
+      <button class="go" id="now">Now</button>
+      <label>Time <input type="range" id="time" min="300" max="1170" step="1"></label>
+      <label>Day <input type="range" id="day" min="1" max="365" step="1"></label>
+      <button id="close" aria-pressed="false">Go closer</button>
+    </div>
+    <p class="sr" id="heard" role="status"></p>
+  </section>
+  <section class="tell">
+    <h2>Now you read it</h2>
+    <p class="wide">This is a piece of the scale at its real spacing. Each small mark is 2 seconds, each long one is a minute. The shadow comes from the left. Slide the red string to the middle of its soft edge.</p>
+    <canvas id="marble" role="img" aria-label="Marble marked every two seconds, half in shadow. The edge of the shadow is wide and soft."></canvas>
+    <input type="range" id="guess" min="0" max="100" step="0.1" value="50" aria-label="The string along the scale">
+    <p class="acts"><button class="go" id="read">Read it</button> <button id="again">Another moment</button></p>
+    <p class="result" id="result" role="status"></p>
+  </section>
+  <section class="tell">
+    <h2>Why they disagree</h2>
+    <div class="cols">
+      <p><b>Jaipur is not where the clock is.</b> All of India keeps the time of one line, 82.5° east. Jaipur sits 6.7° west of it, so the sun gets there <span id="west"></span> later. That part never changes.</p>
+      <p><b>The sun is not an even clock.</b> The Earth is tilted and its path is not a circle, so days by the sun are a little long or short. It adds up. On the day you picked, a sundial is <span id="wobble"></span>.</p>
+      <p>Put together, that is the gap you see: <span id="gap"></span> on that day. The stone tells you where the sun is over Jaipur. Your phone tells you what the country agreed on.</p>
+      <p>The long slope points along the axis of the Earth. So the shadow goes around the scale at an even speed, about a millimetre a second. You can almost see it move.</p>
+    </div>
+  </section>
+  <section class="tell">
+    <h2>Two seconds, if you are good</h2>
+    <div class="cols">
+      <p>The instrument is the Samrat Yantra, at the observatory Sawai Jai Singh finished in 1734. It is said to tell the time to about two seconds.</p>
+      <p>The trouble is that the sun is not a point. Its disc is half a degree wide, and from 15 metres away that turns the edge of the shadow into a blur. By my sum the blur is about 14 cm, or two minutes, from full light to full shade.</p>
+      <p>Your eye picks a much narrower edge, so what people report is less: about 3 cm, or six or seven of the two-second marks.</p>
+      <p>There is a trick. Hold a taut string about a centimetre above the marble, along the edge of the shadow. Move it in and out, and note where its own thin shadow disappears.</p>
+    </div>
+  </section>
+  <section class="tell last">
+    <h2>What I am sure of, and what I am not</h2>
+    <div class="cols">
+      <p>The sun’s place is worked out from standard formulas and checked against known values. It is good to a few seconds of time.</p>
+      <p>The slope, the 44 metre base and the 15 metre scales follow published figures. The arches, stairs, little tower and walls I shaped by eye.</p>
+      <p>I leave out the bending of light by the air, which matters most near sunrise and sunset. I also assume the stone still stands exactly true. The real one has sunk a little.</p>
+      <p>Where I read about it: <a href="https://www.jantarmantar.org/learn/observatories/instruments/samrat/index.html">jantarmantar.org</a>, <a href="https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur">Jantar Mantar, Jaipur</a>, <a href="https://www.bordersundials.co.uk/?p=2293">Border Sundials</a> and <a href="https://www.skyatnightmagazine.com/space-science/jantar-mantar-jaipur">Sky at Night</a>. They do not all agree on the sizes.</p>
+    </div>
+    <p class="end">Made by <a href="https://github.com/TringyTrongy">Viswes</a>. <a href="https://github.com/TringyTrongy/stone-clock">Code and tests on GitHub</a>.</p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
