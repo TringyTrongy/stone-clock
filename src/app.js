@@ -43,7 +43,7 @@ cv.addEventListener('keydown', (e) => { const k = { ArrowLeft: [6, 0], ArrowRigh
 
 // reading the edge yourself
 const mb = $('marble'), g = mb.getContext('2d'); let start = 0, truth = 0, wide = 300, shown = false, best = null, dayRim = 130; const at = () => +$('guess').value / 100 * wide;
-function deal() { const r = mb.getBoundingClientRect(); wide = r.width > 700 ? 300 : 180; const m = 7 * 60 + Math.floor(Math.random() * 240); start = m * 60; truth = wide * (0.3 + Math.random() * 0.4); dayRim = rim(sun(Date.now())); shown = false; $('result').textContent = ''; $('guess').value = 50; $('read').disabled = false; slab(); }
+function deal() { const r = mb.getBoundingClientRect(); wide = r.width > 700 ? 300 : 180; const m = 13 * 60 + Math.floor(Math.random() * 210); start = m * 60; truth = wide * (0.3 + Math.random() * 0.4); dayRim = rim(sun(Date.now())); shown = false; $('result').textContent = ''; $('guess').value = 50; $('read').disabled = false; slab(); }
 function slab() {
   const r = mb.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), W = mb.width = Math.round(r.width * k), H = mb.height = Math.round(r.height * k), x = (s) => s / wide * W, im = g.createImageData(W, 1), px = im.data; g.fillStyle = '#e9e5da'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a2320';
   for (let s = 0; s <= wide; s += 2) { const min = s % 60 === 0, ten = s % 10 === 0, h = min ? 1 : ten ? 0.42 : 0.24; g.fillRect(Math.round(x(s) - k * (min ? 1 : 0.5)), H * (1 - h * 0.62), k * (min ? 2 : 1), H * h * 0.62); } g.font = `400 ${Math.round(Math.min(30, r.height * 0.13) * k)}px Rhod, serif`; for (let s = 0; s < wide; s += 60) g.fillText(clock(start + s, false), x(s) + 8 * k, H * 0.5);
