@@ -19,25 +19,27 @@
 <main>
   <section class="stage">
     <div class="view" id="view">
-      <canvas id="yard" tabindex="0" role="img" aria-label="The Samrat Yantra in Jaipur: a tall stone ramp with stairs, and a curved marble scale on each side. The ramp's shadow falls on one of the scales. Left and right arrow keys walk around it."></canvas>
+      <canvas id="yard" tabindex="0" role="application" aria-label="The Samrat Yantra in Jaipur: a tall stone ramp with stairs, and a curved marble scale on each side. The ramp's shadow falls on one of the scales. Left and right arrow keys walk around it."></canvas>
       <div id="hours" aria-hidden="true"></div>
       <div class="say">
         <h1>Stone clock</h1>
+        <p class="what">A 27 metre sundial in Jaipur. The edge of its shadow is the hand. Drag to walk around it.</p>
         <div class="two"><p><span>The stone says</span><b id="stone"></b></p><p><span>Indian phones say</span><b id="phone"></b></p></div>
         <p id="lead"></p>
+        <p id="note" hidden>This is a still picture. Your browser could not draw the moving one, so only the clocks change.</p>
       </div>
     </div>
     <div class="desk">
       <button class="go" id="now">Now</button>
       <label>Time <input type="range" id="time" min="300" max="1170" step="1"></label>
       <label>Day <input type="range" id="day" min="1" max="365" step="1"></label>
-      <button id="close" aria-pressed="false">Go closer</button>
+      <button id="close">Go closer</button>
     </div>
     <p class="sr" id="heard" role="status"></p>
   </section>
   <section class="tell">
     <h2>Now you read it</h2>
-    <p class="wide">This is a piece of the eastern scale, the one used after noon, at its real spacing. Each small mark is 2 seconds, each long one is a minute. The shadow comes from the left. Slide the red string to the middle of its soft edge.</p>
+    <p class="wide">This is a piece of the eastern scale, the one used after noon, with its real marks. Each small mark is 2 seconds, each long one is a minute. The shadow comes from the left. Slide the red string to the middle of its soft edge.</p>
     <canvas id="marble" role="img" aria-label="Marble marked every two seconds, half in shadow. The edge of the shadow is wide and soft."></canvas>
     <input type="range" id="guess" min="0" max="100" step="0.1" value="50" aria-label="The string along the scale">
     <p class="acts"><button class="go" id="read">Read it</button> <button id="again">Another moment</button></p>
@@ -57,7 +59,7 @@
     <div class="cols">
       <p>The instrument is the Samrat Yantra, at the observatory Sawai Jai Singh finished in 1734. It is said to tell the time to about two seconds.</p>
       <p>The trouble is that the sun is not a point. Its disc is half a degree wide, and from 15 metres away that turns the edge of the shadow into a blur. By my sum the blur is about 14 cm, or two minutes, from full light to full shade.</p>
-      <p>Your eye picks a much narrower edge, so what people report is less: about 3 cm, or six or seven of the two-second marks.</p>
+      <p>Your eye picks a much narrower edge, so what people report is less. One source says up to 3 cm. Another says six or seven of the two-second marks, which is about half that.</p>
       <p>There is a trick. Hold a taut string about a centimetre above the marble, along the edge of the shadow. Move it in and out, and note where its own thin shadow disappears.</p>
     </div>
   </section>

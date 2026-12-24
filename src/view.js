@@ -31,7 +31,7 @@ float shine(float x) { return x <= -1. ? 0. : x >= 1. ? 1. : .5 + (x * sqrt(1. -
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
 float line(float v, float w, float px) { float d = abs(fract(v + .5) - .5); return 1. - smoothstep(w - px, w + px, d); }
 vec3 hills(vec3 d) { float x = atan(d.x, d.z) * 7., far = .030 + .034 * noise(vec2(x, 1.)) + .012 * noise(vec2(x * 4.3, 7.)), nigh = .012 + .012 * noise(vec2(x * 5., 3.)) + .006 * noise(vec2(x * 31., 9.)); return d.y < nigh ? vec3(.34, .42, .44) : d.y < far ? vec3(.60, .68, .74) : vec3(1.); }
-vec3 sky(vec3 d) { float a = clamp(sun.y * 3.2, 0., 1.), low = 1. - a; vec3 z = mix(vec3(.10, .17, .36), vec3(.045, .20, .52), a), h = mix(vec3(.93, .52, .30), vec3(.42, .64, .86), smoothstep(.0, .5, a)); float t = pow(1. - max(d.y, 0.), 3.4), s = max(dot(d, sun), 0.); return mix(z, h, t * (.55 + .45 * s * low + .2 * a)) * hills(d) + vec3(1., .72, .42) * pow(s, 24.) * .16 + vec3(1., .95, .85) * smoothstep(.99995, .99999, s) * 3.; }
+vec3 sky(vec3 d) { float a = clamp(sun.y * 3.2, 0., 1.), low = 1. - a; vec3 z = mix(vec3(.10, .17, .36), vec3(.012, .085, .30), a), h = mix(vec3(.93, .52, .30), vec3(.20, .40, .66), smoothstep(.0, .5, a)); float t = pow(1. - max(d.y, 0.), 3.4), s = max(dot(d, sun), 0.); return mix(z, h, t * (.55 + .45 * s * low + .2 * a)) * hills(d) + vec3(1., .72, .42) * pow(s, 24.) * .16 + vec3(1., .95, .85) * smoothstep(.99995, .99999, s) * 3.; }
 void main() {
   vec2 q = (gl_FragCoord.xy * 2. - size) / size.y; vec3 d = normalize(fwd * zoom + right * q.x + up * q.y), p; float t = .1; bool hit = false;
   for (int i = 0; i < 170; i++) { p = eye + d * t; float h = map(p); if (h < .0009 * t) { hit = true; break; } t += h * .92; if (t > 420.) break; }
@@ -49,7 +49,7 @@ void main() {
     else if (abs(p.x) < .96 && wall(p) < .02 && n.y > .6 && p.y < 20.) base = vec3(.70, .52, .38);
     float warm = clamp(sun.y * 2.6, 0., 1.); vec3 sunc = mix(vec3(1.5, .78, .38), vec3(1.42, 1.30, 1.12), warm) * day, amb = mix(vec3(.13, .14, .22), vec3(.27, .36, .50), warm) * (.55 + .45 * n.y) + vec3(.22, .14, .08) * max(-n.y * .5 + .5, 0.) * warm * .7;
     col = base * (sunc * lam * lit * 1.05 + amb * ao(p, n)); col = mix(col, mix(mix(vec3(.62, .45, .38), vec3(.50, .64, .80), warm), mix(vec3(.55, .36, .28), vec3(.72, .60, .49), warm), smoothstep(110., 200., t)), 1. - exp(-t * .0014 - max(0., t - 110.) * .006)); }
-  col = col * (1. + col * .12) / (1. + col * .42); c = vec4(pow(col * .92, vec3(.4545)) + (hash(gl_FragCoord.xy) - .5) / 255., 1.);
+  col = mix(col * vec3(.035, .05, .10), col, smoothstep(-.31, .0, sun.y)); col = col * (1. + col * .12) / (1. + col * .42); c = vec4(pow(col * .92, vec3(.4545)) + (hash(gl_FragCoord.xy) - .5) / 255., 1.);
 }`.replace('[REP](6.2, 3.1, 1.1)', '(i == 0 ? 6.4 : i == 1 ? 3.2 : 1.2)');
 const VS = `#version 300 es
 void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
@@ -64,5 +64,5 @@ export function viewer(cv) {
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('No WebGL 2'); let p, u; const view = { back: null };
   const up = () => { p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray()); u = new Proxy({}, { get: (m, k) => (m[k] ??= gl.getUniformLocation(p, k)) }); };
   view.draw = (cam, s, dir, reading) => { if (gl.isContextLost()) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.size, cv.width, cv.height); for (const k of ['eye', 'right', 'up']) gl.uniform3fv(u[k], cam[k]); gl.uniform3fv(u.fwd, cam.fwd.map((v, i) => v + (cam.right[i] * cam.shift[0] + cam.up[i] * cam.shift[1]) / cam.zoom)); gl.uniform3fv(u.sun, dir); gl.uniform1f(u.zoom, cam.zoom); gl.uniform1f(u.H, s.h * D); gl.uniform1f(u.dec, s.dec * D); gl.uniform1f(u.half_, s.half * D); gl.uniform1f(u.reading, reading ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  cv.addEventListener('webglcontextlost', (e) => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { up(); view.back?.(); }); up(); return view;
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); view.lost?.(); }); cv.addEventListener('webglcontextrestored', () => { up(); view.back?.(); }); up(); return view;
 }

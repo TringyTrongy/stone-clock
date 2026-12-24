@@ -38,7 +38,8 @@ One fragment shader and no models or image files in the view. The building is a 
 - The slope, the 44 m base and the 15 m scales follow published figures, which do not all agree. The arches, stairs, tower, walls and lawns I shaped by eye.
 - I leave out the bending of light by the air, which matters most near sunrise and sunset.
 - I assume the stone stands exactly true. The real one has sunk a little.
-- By my sum the soft edge is about 14 cm wide. People report about 3 cm, because the eye picks a narrower edge.
+- By my sum the soft edge is about 14 cm wide. People report 1.5 to 3 cm, because the eye picks a narrower edge.
+- The scales run from 6 to 18 by the sun. In summer the sun is up outside those hours and the page says so.
 - It needs WebGL 2. Without it you get a still picture, and the clocks still run.
 
 ## Run it
