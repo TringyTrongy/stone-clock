@@ -1,7 +1,7 @@
 import { LAT, D } from './sun.js';
 /** The Samrat Yantra as one distance function, traced a ray at a time. Units are metres. x east, y up, z north, origin at the low end of the long slope. */
 const FS = `#version 300 es
-precision highp float; out vec4 c; uniform vec2 size; uniform vec3 eye, right, up, fwd, sun; uniform float zoom, H, dec, half_, reading;
+precision highp float; float easeDown(float a, float b, float x){ return 1. - smoothstep(b, a, x); } out vec4 c; uniform vec2 size; uniform vec3 eye, right, up, fwd, sun; uniform float zoom, H, dec, half_, reading;
 const float P = ${(LAT * D).toFixed(6)}, R = 15., W = 1.5, B = 44.; 
 const vec3 A = vec3(0., sin(P), cos(P)), N = vec3(0., -cos(P), sin(P));
 float box(vec3 p, vec3 b) { vec3 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.); }
@@ -45,7 +45,7 @@ void main() {
         base = vec3(.66, .64, .59) * (.95 + .07 * noise(vec2(an * 60., r.z * 3.))); float hr = an / 1.5707963 * 6., w = px / R / 1.5707963 * 6., m = 0., e = abs(r.z); float ed = smoothstep(.0, px, e - 1.02) ; m = max(m, line(hr, .012, w)); if (w < .06) m = max(m, line(hr * 4., .03, w * 4.) * step(.35, e)); if (w < .006) m = max(m, line(hr * 60., .07, w * 60.) * ed); m = max(m, 1. - smoothstep(px, px * 2., abs(e - 1.02) - .012)); base = mix(base, vec3(.16, .13, .12), m * .85);
         float side = r.w * H; lit = side > 0. ? shine((an - side) * cos(dec) / half_) : lit; if (sun.y <= 0.) lit = 0.; lam = max(dot(vec3(-r.w * sin(an), 0., 0.) - N * cos(an), sun), 0.); float mark = abs(an - side) * R; if (reading > 0. && side > 0.) base = mix(base, vec3(.86, .13, .05), (1. - smoothstep(.02 + px * 1.2, .03 + px * 2., mark)) * step(1.02, e)); }
       else base = vec3(.72, .42, .22); }
-    else if (g < .02) { float path = smoothstep(1.2, 1., abs(abs(p.x) - 5.)) * 0.; vec2 u = p.xz - vec2(0., 22.); float in_ = step(max(abs(u.x) - 46., abs(u.y) - 44.), 0.); base = mix(vec3(.48, .37, .23), mix(vec3(.58, .36, .21), vec3(.17, .25, .08), smoothstep(.0, .3, abs(u.x) - 24.) * (1. - smoothstep(.0, .3, abs(u.x) - 40.))), in_) * (.88 + .2 * noise(p.xz * 1.3)); }
+    else if (g < .02) { float path = easeDown(1.2, 1., abs(abs(p.x) - 5.)) * 0.; vec2 u = p.xz - vec2(0., 22.); float in_ = step(max(abs(u.x) - 46., abs(u.y) - 44.), 0.); base = mix(vec3(.48, .37, .23), mix(vec3(.58, .36, .21), vec3(.17, .25, .08), smoothstep(.0, .3, abs(u.x) - 24.) * (1. - smoothstep(.0, .3, abs(u.x) - 40.))), in_) * (.88 + .2 * noise(p.xz * 1.3)); }
     else if (abs(p.x) < .96 && wall(p) < .02 && n.y > .6 && p.y < 20.) base = vec3(.70, .52, .38);
     float warm = clamp(sun.y * 2.6, 0., 1.); vec3 sunc = mix(vec3(1.5, .78, .38), vec3(1.42, 1.30, 1.12), warm) * day, amb = mix(vec3(.13, .14, .22), vec3(.27, .36, .50), warm) * (.55 + .45 * n.y) + vec3(.22, .14, .08) * max(-n.y * .5 + .5, 0.) * warm * .7;
     col = base * (sunc * lam * lit * 1.05 + amb * ao(p, n)); col = mix(col, mix(mix(vec3(.62, .45, .38), vec3(.50, .64, .80), warm), mix(vec3(.55, .36, .28), vec3(.72, .60, .49), warm), smoothstep(110., 200., t)), 1. - exp(-t * .0014 - max(0., t - 110.) * .006)); }
